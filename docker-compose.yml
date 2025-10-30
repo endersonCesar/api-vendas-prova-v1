@@ -1,0 +1,27 @@
+
+services:
+  api-vendas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api-vendas
+    restart: always
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB
+      DB_HOST: vendas-db
+      DB_PORT: 5432
+      DB_NAME: vendas_db
+      DATABASE_URL: "postgresql://postgres:MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB@vendas-db:5432/vendas_db?schema=vendas"
+      ENVIRONMENT: production
+      NODE_ENV: production
+      LOG_LEVEL: info
+      TZ: "America/Campo_Grande"
+    ports:
+      - "3033:3033"
+    networks:
+      - vendas-network
+
+networks:
+  vendas-network:
+    external: true
